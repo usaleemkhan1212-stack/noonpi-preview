@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PDH Solutions for Manufacturers | NoonPi</title>
+<meta name="description" content="NoonPi helps manufacturers reach specifying engineers through educational webinars and manage the compliance and administration behind their PDH programs.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   NoonPi Manufacturer Section — working preview
+   Built from the 11-28-26 mockup PDF.
+   All styles are scoped under .npm-scope so nothing here can
+   leak into the existing green-themed NoonPi site. In the Avada
+   build, the same isolation is achieved with a conditional
+   layout + section-specific class prefix exactly like this one.
+   ============================================================ */
+:root{
+  --np-navy:#133a5e;
+  --np-navy-deep:#0d2c49;
+  --np-blue:#1a6fa8;
+  --np-teal:#19a7b8;
+  --np-teal-soft:#e4f4f6;
+  --np-ice:#f2f8fa;
+  --np-red:#d93025;
+  --np-red-dark:#b7271d;
+  --np-ink:#1d2b36;
+  --np-gray:#5a6b78;
+  --np-line:#dde8ee;
+  --np-white:#ffffff;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Open Sans',system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:var(--np-ink);background:var(--np-white);-webkit-font-smoothing:antialiased}
+.npm-scope img{max-width:100%;display:block}
+.npm-wrap{max-width:1180px;margin:0 auto;padding:0 22px}
+
+/* ---------- top utility bar ---------- */
+.npm-topbar{background:var(--np-blue);color:#fff;font-size:14.5px;font-weight:600}
+.npm-topbar .npm-wrap{display:flex;align-items:center;justify-content:space-between;padding-top:9px;padding-bottom:9px}
+.npm-topbar a{color:#fff;text-decoration:none}
+.npm-topbar a:hover{text-decoration:underline}
+.npm-topbar .npm-back{font-weight:400;font-size:13px;opacity:.9}
+
+/* ---------- header ---------- */
+.npm-header{background:#fff;border-bottom:1px solid var(--np-line);position:sticky;top:0;z-index:60;box-shadow:0 1px 10px rgba(13,44,73,.06)}
+.npm-header .npm-wrap{display:flex;align-items:center;gap:30px;padding-top:14px;padding-bottom:14px}
+.npm-logo{display:flex;align-items:center;gap:10px;text-decoration:none;flex-shrink:0}
+.npm-logo-mark{width:46px;height:46px}
+.npm-logo-text{font-weight:800;font-size:25px;color:var(--np-navy);letter-spacing:.2px}
+.npm-logo-text span{color:var(--np-teal)}
+.npm-logo-sub{display:block;font-size:10.5px;font-weight:700;letter-spacing:1.6px;color:var(--np-gray);text-transform:uppercase;margin-top:1px}
+
+.npm-nav{display:flex;align-items:center;gap:4px;margin-left:auto}
+.npm-nav>li{list-style:none;position:relative}
+.npm-nav>li>a{display:block;padding:12px 13px;font-size:13.5px;font-weight:700;letter-spacing:.3px;color:var(--np-navy);text-decoration:none;text-transform:uppercase;border-radius:6px;white-space:nowrap}
+.npm-nav>li>a:hover,.npm-nav>li:focus-within>a{background:var(--np-ice);color:var(--np-blue)}
+.npm-nav>li>a .npm-caret{display:inline-block;margin-left:5px;border:solid var(--np-teal);border-width:0 2px 2px 0;padding:2.6px;transform:rotate(45deg) translateY(-2px)}
+.npm-drop{position:absolute;top:100%;left:0;min-width:265px;background:#fff;border:1px solid var(--np-line);border-top:3px solid var(--np-teal);border-radius:0 0 10px 10px;box-shadow:0 14px 34px rgba(13,44,73,.14);opacity:0;visibility:hidden;transform:translateY(8px);transition:.18s ease;padding:8px 0;z-index:70}
+.npm-nav>li:hover .npm-drop,.npm-nav>li:focus-within .npm-drop{opacity:1;visibility:visible;transform:translateY(0)}
+.npm-drop li{list-style:none}
+.npm-drop a{display:block;padding:11px 20px;font-size:14.5px;color:var(--np-ink);text-decoration:none;font-weight:600}
+.npm-drop a:hover{background:var(--np-teal-soft);color:var(--np-navy)}
+.npm-cta-btn{display:inline-flex;align-items:center;gap:9px;background:var(--np-red);color:#fff !important;font-size:13.5px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;padding:13px 22px;border-radius:5px;text-decoration:none;box-shadow:0 4px 14px rgba(217,48,37,.32);transition:.18s;white-space:nowrap}
+.npm-cta-btn:hover{background:var(--np-red-dark);transform:translateY(-1px)}
+.npm-cta-btn .npm-chev{font-size:15px}
+
+/* mobile toggle */
+.npm-burger{display:none;margin-left:auto;background:none;border:2px solid var(--np-navy);border-radius:7px;width:44px;height:40px;cursor:pointer;position:relative}
+.npm-burger span{display:block;width:20px;height:2.5px;background:var(--np-navy);margin:4px auto;border-radius:2px;transition:.25s}
+.npm-burger.open span:nth-child(1){transform:translateY(6.5px) rotate(45deg)}
+.npm-burger.open span:nth-child(2){opacity:0}
+.npm-burger.open span:nth-child(3){transform:translateY(-6.5px) rotate(-45deg)}
+
+/* ---------- hero ---------- */
+.npm-hero{background:linear-gradient(118deg,var(--np-ice) 0%,#e8f3f7 46%,#cfe7ee 100%);position:relative;overflow:hidden}
+.npm-hero::after{content:"";position:absolute;right:-140px;top:-120px;width:520px;height:520px;background:linear-gradient(135deg,rgba(25,167,184,.16),rgba(19,58,94,.12));transform:rotate(45deg);border-radius:60px}
+.npm-hero .npm-wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:46px;align-items:center;padding-top:72px;padding-bottom:72px;position:relative;z-index:2}
+.npm-kicker{display:inline-block;width:54px;height:4px;background:var(--np-teal);border-radius:3px;margin-bottom:18px}
+.npm-hero h1{font-size:46px;line-height:1.12;font-weight:800;color:var(--np-navy)}
+.npm-hero h1 em{font-style:normal;color:var(--np-teal)}
+.npm-hero p{font-size:18px;line-height:1.65;color:var(--np-gray);margin-top:18px;max-width:540px}
+.npm-hero-actions{margin-top:30px;display:flex;gap:14px;flex-wrap:wrap}
+.npm-ghost-btn{display:inline-flex;align-items:center;background:#fff;border:2px solid var(--np-navy);color:var(--np-navy);font-weight:700;font-size:14px;letter-spacing:.4px;text-transform:uppercase;padding:12px 22px;border-radius:5px;text-decoration:none;transition:.18s}
+.npm-ghost-btn:hover{background:var(--np-navy);color:#fff}
+/* hero icon cluster */
+.npm-cluster{position:relative;height:330px}
+.npm-node{position:absolute;background:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 30px rgba(13,44,73,.16)}
+.npm-node svg{width:46%;height:46%}
+.npm-node-core{width:128px;height:128px;left:50%;top:50%;transform:translate(-50%,-50%);background:var(--np-navy);z-index:3;outline:7px solid #fff}
+.npm-node-a{width:84px;height:84px;left:6%;top:6%}
+.npm-node-b{width:84px;height:84px;right:7%;top:3%}
+.npm-node-c{width:84px;height:84px;left:3%;bottom:7%}
+.npm-node-d{width:84px;height:84px;right:4%;bottom:4%}
+.npm-link-line{position:absolute;height:2.5px;background:linear-gradient(90deg,rgba(25,167,184,.65),rgba(19,58,94,.35));transform-origin:left center;z-index:1;border-radius:2px}
+
+/* ---------- stats strip (design refinement, numbers from NoonPi's own mockup) ---------- */
+.npm-stats{background:var(--np-navy)}
+.npm-stats .npm-wrap{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding-top:30px;padding-bottom:30px}
+.npm-stat{display:flex;align-items:center;gap:16px;justify-content:center;padding:6px 10px}
+.npm-stat+.npm-stat{border-left:1px solid rgba(255,255,255,.14)}
+.npm-stat-num{font-size:36px;font-weight:800;color:#fff;line-height:1}
+.npm-stat-num small{font-size:20px;color:var(--np-teal)}
+.npm-stat-label{font-size:13px;line-height:1.45;color:#bcd6e4;font-weight:600;max-width:170px}
+
+/* ---------- section shells ---------- */
+.npm-section{padding:76px 0}
+.npm-section.alt{background:var(--np-ice)}
+.npm-h2{font-size:33px;font-weight:800;color:var(--np-navy);line-height:1.2}
+.npm-h2 em{font-style:normal;color:var(--np-teal)}
+.npm-center{text-align:center}
+.npm-center .npm-kicker{margin-left:auto;margin-right:auto}
+.npm-sub{font-size:16.5px;color:var(--np-gray);line-height:1.65;margin-top:14px;max-width:680px}
+.npm-center .npm-sub{margin-left:auto;margin-right:auto}
+
+/* ---------- twin pillar cards ---------- */
+.npm-pillars{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:48px}
+.npm-pillar{background:#fff;border:1px solid var(--np-line);border-radius:14px;padding:36px 32px;box-shadow:0 8px 28px rgba(13,44,73,.06)}
+.npm-section.alt .npm-pillar{box-shadow:0 10px 30px rgba(13,44,73,.07)}
+.npm-pillar-head{display:flex;align-items:flex-start;justify-content:space-between;gap:18px;margin-bottom:26px}
+.npm-pillar-head h3{font-size:25.5px;font-weight:800;color:var(--np-navy);line-height:1.22}
+.npm-pillar-head h3 em{font-style:normal;color:var(--np-teal)}
+.npm-pillar-icon{flex-shrink:0;width:74px;height:74px;border-radius:50%;background:var(--np-teal-soft);display:flex;align-items:center;justify-content:center}
+.npm-pillar-icon svg{width:38px;height:38px}
+.npm-srow{display:flex;gap:16px;align-items:flex-start;background:var(--np-ice);border:1px solid var(--np-line);border-radius:11px;padding:18px;margin-top:14px;transition:.18s}
+.npm-srow:hover{border-color:var(--np-teal);box-shadow:0 6px 18px rgba(25,167,184,.14)}
+.npm-srow-icon{flex-shrink:0;width:46px;height:46px;border-radius:12px;background:var(--np-navy);display:flex;align-items:center;justify-content:center}
+.npm-srow-icon svg{width:24px;height:24px}
+.npm-srow h4{font-size:15.5px;font-weight:800;color:var(--np-ink);margin-bottom:4px}
+.npm-srow p{font-size:14px;line-height:1.55;color:var(--np-gray)}
+.npm-learn{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;font-weight:800;letter-spacing:.7px;color:var(--np-blue);text-decoration:none;text-transform:uppercase;margin-top:9px;border-left:2.5px solid var(--np-teal);padding-left:10px}
+.npm-learn:hover{color:var(--np-teal)}
+.npm-learn .npm-arrow{transition:.18s}
+.npm-learn:hover .npm-arrow{transform:translateX(4px)}
+
+/* ---------- duo feature cards ---------- */
+.npm-duo{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:48px}
+.npm-duo-card{background:#fff;border:1px solid var(--np-line);border-radius:14px;padding:34px 32px;display:flex;gap:22px;align-items:flex-start;box-shadow:0 8px 28px rgba(13,44,73,.06)}
+.npm-duo-card h3{font-size:22.5px;font-weight:800;color:var(--np-navy);line-height:1.25}
+.npm-duo-card h3 em{font-style:normal;color:var(--np-teal)}
+.npm-duo-card p{font-size:14.5px;line-height:1.62;color:var(--np-gray);margin-top:10px}
+.npm-duo-icon{flex-shrink:0;width:86px;height:86px;border-radius:50%;background:var(--np-teal-soft);display:flex;align-items:center;justify-content:center;order:2}
+.npm-duo-icon svg{width:42px;height:42px}
+.npm-solid-btn{display:inline-flex;align-items:center;gap:9px;background:var(--np-navy);color:#fff;font-size:12.5px;font-weight:800;letter-spacing:.7px;text-transform:uppercase;padding:12px 22px;border-radius:6px;text-decoration:none;margin-top:18px;transition:.18s}
+.npm-solid-btn:hover{background:var(--np-teal)}
+
+/* ---------- why webinars ---------- */
+.npm-why{display:grid;grid-template-columns:1fr 1fr;gap:46px;align-items:center;margin-top:48px}
+.npm-why-visual{position:relative;border-radius:16px;overflow:hidden;background:linear-gradient(135deg,var(--np-navy) 0%,var(--np-blue) 60%,var(--np-teal) 125%);min-height:330px;display:flex;align-items:center;justify-content:center;box-shadow:0 18px 44px rgba(13,44,73,.2)}
+.npm-why-visual .npm-screen{width:76%;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.3);backdrop-filter:blur(2px);border-radius:12px;padding:20px}
+.npm-why-visual .npm-screen-bar{height:9px;border-radius:5px;background:rgba(255,255,255,.4);margin-bottom:10px}
+.npm-why-visual .npm-screen-bar.short{width:62%}
+.npm-why-visual .npm-screen-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:14px}
+.npm-why-visual .npm-screen-cell{height:44px;border-radius:7px;background:rgba(255,255,255,.22)}
+.npm-why-visual .npm-live{position:absolute;top:18px;left:18px;background:var(--np-red);color:#fff;font-size:11px;font-weight:800;letter-spacing:1px;padding:5px 12px;border-radius:40px}
+.npm-why-visual figcaption{position:absolute;bottom:12px;right:16px;font-size:11px;color:rgba(255,255,255,.75);font-weight:600}
+.npm-why-item{display:flex;gap:18px;align-items:flex-start;padding:17px 0;border-bottom:1px solid var(--np-line)}
+.npm-why-item:last-of-type{border-bottom:none}
+.npm-why-icon{flex-shrink:0;width:52px;height:52px;border-radius:50%;background:var(--np-teal-soft);display:flex;align-items:center;justify-content:center}
+.npm-why-icon svg{width:26px;height:26px}
+.npm-why-item p{font-size:15.5px;line-height:1.58;color:var(--np-gray)}
+.npm-why-item p strong{color:var(--np-ink)}
+
+/* ---------- CTA band ---------- */
+.npm-cta-band{background:linear-gradient(118deg,var(--np-navy-deep) 0%,var(--np-navy) 55%,#17567f 100%);position:relative;overflow:hidden}
+.npm-cta-band::before{content:"";position:absolute;left:-120px;bottom:-160px;width:420px;height:420px;background:rgba(25,167,184,.14);transform:rotate(45deg);border-radius:48px}
+.npm-cta-band .npm-wrap{position:relative;z-index:2;text-align:center;padding-top:74px;padding-bottom:74px}
+.npm-cta-band .npm-kicker{background:var(--np-teal)}
+.npm-cta-band h2{font-size:34px;font-weight:800;color:#fff}
+.npm-cta-band h2 em{font-style:normal;color:#56cfdd}
+.npm-cta-band p{color:#bcd6e4;font-size:16.5px;line-height:1.65;max-width:640px;margin:16px auto 0}
+.npm-cta-band .npm-cta-btn{margin-top:30px;font-size:15px;padding:16px 34px}
+.npm-cta-note{margin-top:16px;font-size:13px;color:#8fb3c6}
+
+/* ---------- footer ---------- */
+.npm-footer{background:var(--np-navy-deep);color:#b9cfdd}
+.npm-footer-main{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:38px;padding:56px 0 40px}
+.npm-footer h5{color:#fff;font-size:13px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;margin-bottom:16px}
+.npm-footer ul{list-style:none}
+.npm-footer ul li{margin-bottom:10px}
+.npm-footer a{color:#b9cfdd;text-decoration:none;font-size:14px}
+.npm-footer a:hover{color:#56cfdd}
+.npm-footer-brand p{font-size:14px;line-height:1.6;margin-top:14px;max-width:300px}
+.npm-footer-phone{display:inline-flex;align-items:center;gap:9px;margin-top:16px;color:#fff;font-weight:700;font-size:16px}
+.npm-footer-bottom{border-top:1px solid rgba(255,255,255,.12);padding:20px 0;font-size:12.5px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.npm-footer-logo{display:flex;align-items:center;gap:9px}
+.npm-footer-logo .npm-logo-text{color:#fff;font-size:21px}
+
+/* ---------- reveal animation ---------- */
+.npm-reveal{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s ease}
+.npm-reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.npm-reveal{opacity:1;transform:none;transition:none}}
+
+/* ---------- responsive ---------- */
+@media(max-width:1020px){
+  .npm-nav{display:none;position:fixed;inset:0;top:0;background:#fff;z-index:100;flex-direction:column;align-items:stretch;gap:0;padding:86px 26px 40px;overflow-y:auto}
+  .npm-nav.open{display:flex}
+  .npm-nav>li>a{font-size:16px;padding:16px 6px;border-bottom:1px solid var(--np-line);border-radius:0}
+  .npm-drop{position:static;opacity:1;visibility:visible;transform:none;box-shadow:none;border:none;border-left:3px solid var(--np-teal);border-radius:0;display:none;padding:0;margin:0 0 6px}
+  .npm-nav li.open-sub .npm-drop{display:block}
+  .npm-nav .npm-cta-btn{margin-top:22px;justify-content:center}
+  .npm-burger{display:block;z-index:120}
+  .npm-hero .npm-wrap{grid-template-columns:1fr;padding-top:52px;padding-bottom:56px}
+  .npm-hero h1{font-size:36px}
+  .npm-cluster{max-width:420px;margin:0 auto;height:300px;width:100%}
+  .npm-pillars,.npm-duo,.npm-why{grid-template-columns:1fr}
+  .npm-stats .npm-wrap{grid-template-columns:1fr;gap:18px}
+  .npm-stat+.npm-stat{border-left:none;border-top:1px solid rgba(255,255,255,.14);padding-top:18px}
+  .npm-footer-main{grid-template-columns:1fr 1fr}
+}
+@media(max-width:620px){
+  .npm-hero h1{font-size:30px}
+  .npm-h2{font-size:26px}
+  .npm-topbar .npm-back{display:none}
+  .npm-footer-main{grid-template-columns:1fr}
+  .npm-pillar,.npm-duo-card{padding:26px 20px}
+  .npm-duo-card{flex-direction:column}
+  .npm-duo-icon{order:0}
+}
+</style>
+</head>
+<body class="npm-scope">
+
+<!-- ======= TOP BAR ======= -->
+<div class="npm-topbar">
+  <div class="npm-wrap">
+    <a href="tel:2814440004">&#9742;&nbsp; Questions? Call us at 281 444-0004</a>
+    <a class="npm-back" href="#">&#8592; Back to main NoonPi site</a>
+  </div>
+</div>
+
+<!-- ======= MANUFACTURER SECTION HEADER ======= -->
+<header class="npm-header">
+  <div class="npm-wrap">
+    <a class="npm-logo" href="#" aria-label="NoonPi home">
+      <svg class="npm-logo-mark" viewBox="0 0 48 48" aria-hidden="true">
+        <circle cx="24" cy="24" r="21" fill="none" stroke="#133a5e" stroke-width="3.4"/>
+        <text x="24" y="31" text-anchor="middle" font-family="Georgia,serif" font-size="21" fill="#19a7b8" font-weight="bold">&pi;</text>
+        <line x1="24" y1="24" x2="24" y2="10" stroke="#133a5e" stroke-width="2.6" stroke-linecap="round"/>
+      </svg>
+      <span>
+        <span class="npm-logo-text">Noon<span>Pi</span></span>
+        <span class="npm-logo-sub">For Manufacturers</span>
+      </span>
+    </a>
+
+    <button class="npm-burger" id="npmBurger" aria-label="Open menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+
+    <ul class="npm-nav" id="npmNav">
+      <li>
+        <a href="#reach">Reach Specifying Engineers<span class="npm-caret"></span></a>
+        <ul class="npm-drop">
+          <li><a href="#">NoonPi Lead Generation Webinars</a></li>
+          <li><a href="#">Why Educational Webinars Work</a></li>
+        </ul>
+      </li>
+      <li>
+        <a href="#manage">PDH Program Management<span class="npm-caret"></span></a>
+        <ul class="npm-drop">
+          <li><a href="#">PDH Compliance/Management</a></li>
+          <li><a href="#">Online Course Hosting</a></li>
+          <li><a href="#">Content Development</a></li>
+        </ul>
+      </li>
+      <li><a href="#">Resources</a></li>
+      <li>
+        <a href="#">About Us<span class="npm-caret"></span></a>
+        <ul class="npm-drop">
+          <li><a href="#">About NoonPi</a></li>
+          <li><a href="#">Who We Work With</a></li>
+          <li><a href="#">Contact Us</a></li>
+        </ul>
+      </li>
+      <li><a class="npm-cta-btn" href="#cta"><span class="npm-chev">&#8250;</span> Book a Strategy Call</a></li>
+    </ul>
+  </div>
+</header>
+
+<!-- ======= HERO ======= -->
+<section class="npm-hero">
+  <div class="npm-wrap">
+    <div>
+      <span class="npm-kicker"></span>
+      <h1>PDH Solutions for <em>Manufacturers</em></h1>
+      <p>NoonPi helps manufacturers reach specifying engineers through educational webinars and manage the compliance and administration behind their PDH programs.</p>
+      <div class="npm-hero-actions">
+        <a class="npm-cta-btn" href="#cta"><span class="npm-chev">&#8250;</span> Book a Strategy Call</a>
+        <a class="npm-ghost-btn" href="#reach">Explore Solutions</a>
+      </div>
+    </div>
+    <div class="npm-cluster" aria-hidden="true">
+      <span class="npm-link-line" style="left:50%;top:50%;width:34%;transform:rotate(-145deg)"></span>
+      <span class="npm-link-line" style="left:50%;top:50%;width:34%;transform:rotate(-35deg)"></span>
+      <span class="npm-link-line" style="left:50%;top:50%;width:34%;transform:rotate(145deg)"></span>
+      <span class="npm-link-line" style="left:50%;top:50%;width:34%;transform:rotate(35deg)"></span>
+      <div class="npm-node npm-node-core">
+        <svg viewBox="0 0 24 24" fill="#fff"><path d="M12 3 1 9l11 6 9-4.9V17h2V9L12 3zM5 13.2V17c0 1.7 3.1 3 7 3s7-1.3 7-3v-3.8l-7 3.8-7-3.8z"/></svg>
+      </div>
+      <div class="npm-node npm-node-a">
+        <svg viewBox="0 0 24 24" fill="#133a5e"><path d="M16 11c1.7 0 3-1.3 3-3s-1.3-3-3-3-3 1.3-3 3 1.3 3 3 3zm-8 0c1.7 0 3-1.3 3-3S9.7 5 8 5 5 6.3 5 8s1.3 3 3 3zm0 2c-2.3 0-7 1.2-7 3.5V19h14v-2.5C15 14.2 10.3 13 8 13zm8 0c-.3 0-.6 0-1 .1 1.2.8 2 1.9 2 3.4V19h6v-2.5c0-2.3-4.7-3.5-7-3.5z"/></svg>
+      </div>
+      <div class="npm-node npm-node-b">
+        <svg viewBox="0 0 24 24" fill="#19a7b8"><path d="M21 3H3c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h5v2h8v-2h5c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 14H3V5h18v12zM10 8v6l5-3-5-3z"/></svg>
+      </div>
+      <div class="npm-node npm-node-c">
+        <svg viewBox="0 0 24 24" fill="#19a7b8"><path d="M14 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V8l-6-6zm2 14h-3v3h-2v-3H8v-2h3v-3h2v3h3v2zm-3-7V3.5L18.5 9H13z"/></svg>
+      </div>
+      <div class="npm-node npm-node-d">
+        <svg viewBox="0 0 24 24" fill="#133a5e"><path d="M5 9.2h3V19H5V9.2zM10.6 5h2.8v14h-2.8V5zm5.6 8H19v6h-2.8v-6z"/></svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======= STATS STRIP (numbers from NoonPi's own mockup) ======= -->
+<section class="npm-stats">
+  <div class="npm-wrap">
+    <div class="npm-stat npm-reveal">
+      <span class="npm-stat-num">930</span>
+      <span class="npm-stat-label">average engineers enrolled per NoonPi webinar</span>
+    </div>
+    <div class="npm-stat npm-reveal">
+      <span class="npm-stat-num">483</span>
+      <span class="npm-stat-label">average live attendance per webinar</span>
+    </div>
+    <div class="npm-stat npm-reveal">
+      <span class="npm-stat-num">99<small>%</small></span>
+      <span class="npm-stat-label">of attendees are licensed professional engineers</span>
+    </div>
+  </div>
+</section>
+
+<!-- ======= TWIN PILLARS ======= -->
+<section class="npm-section" id="reach">
+  <div class="npm-wrap">
+    <div class="npm-pillars">
+      <article class="npm-pillar npm-reveal">
+        <div class="npm-pillar-head">
+          <div>
+            <span class="npm-kicker"></span>
+            <h3>Reach Specifying <em>Engineers</em></h3>
+          </div>
+          <div class="npm-pillar-icon">
+            <svg viewBox="0 0 24 24" fill="#133a5e"><path d="M16 11c1.7 0 3-1.3 3-3s-1.3-3-3-3-3 1.3-3 3 1.3 3 3 3zm-8 0c1.7 0 3-1.3 3-3S9.7 5 8 5 5 6.3 5 8s1.3 3 3 3zm0 2c-2.3 0-7 1.2-7 3.5V19h14v-2.5C15 14.2 10.3 13 8 13zm8 0c-.3 0-.6 0-1 .1 1.2.8 2 1.9 2 3.4V19h6v-2.5c0-2.3-4.7-3.5-7-3.5z"/></svg>
+          </div>
+        </div>
+        <div class="npm-srow">
+          <div class="npm-srow-icon">
+            <svg viewBox="0 0 24 24" fill="#fff"><path d="M21 3H3c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h5v2h8v-2h5c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 14H3V5h18v12zM10 8v6l5-3-5-3z"/></svg>
+          </div>
+          <div>
+            <h4>NoonPi Lead Generation Webinars</h4>
+            <p>Get an entire hour of focused engagement with hundreds of engineers.</p>
+            <a class="npm-learn" href="#">Learn More <span class="npm-arrow">&#8594;</span></a>
+          </div>
+        </div>
+        <div class="npm-srow">
+          <div class="npm-srow-icon">
+            <svg viewBox="0 0 24 24" fill="#fff"><path d="M16 11c1.7 0 3-1.3 3-3s-1.3-3-3-3-3 1.3-3 3 1.3 3 3 3zm-8 0c1.7 0 3-1.3 3-3S9.7 5 8 5 5 6.3 5 8s1.3 3 3 3zm0 2c-2.3 0-7 1.2-7 3.5V19h14v-2.5C15 14.2 10.3 13 8 13z"/></svg>
+          </div>
+          <div>
+            <h4>Why Educational Webinars Work</h4>
+            <p>Engineers are far more receptive to credible technical education than to traditional advertising or sales pitches.</p>
+            <a class="npm-learn" href="#">Learn More <span class="npm-arrow">&#8594;</span></a>
+          </div>
+        </div>
+      </article>
+
+      <article class="npm-pillar npm-reveal" id="manage">
+        <div class="npm-pillar-head">
+          <div>
+            <span class="npm-kicker"></span>
+            <h3>PDH Program <em>Management</em></h3>
+          </div>
+          <div class="npm-pillar-icon">
+            <svg viewBox="0 0 24 24" fill="#133a5e"><path d="M14 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V8l-6-6zm-1 7V3.5L18.5 9H13zm-5 4h8v2H8v-2zm0 4h8v2H8v-2z"/></svg>
+          </div>
+        </div>
+        <div class="npm-srow">
+          <div class="npm-srow-icon">
+            <svg viewBox="0 0 24 24" fill="#fff"><path d="M12 1 3 5v6c0 5.6 3.8 10.7 9 12 5.2-1.3 9-6.4 9-12V5l-9-4zm-2 16-4-4 1.4-1.4L10 14.2l6.6-6.6L18 9l-8 8z"/></svg>
+          </div>
+          <div>
+            <h4>PDH Compliance/Management</h4>
+            <p>NoonPi removes the compliance risk and administrative burden of managing your PDH program.</p>
+            <a class="npm-learn" href="#">Learn More <span class="npm-arrow">&#8594;</span></a>
+          </div>
+        </div>
+        <div class="npm-srow">
+          <div class="npm-srow-icon">
+            <svg viewBox="0 0 24 24" fill="#fff"><path d="M20 18c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2H4c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2H0v2h24v-2h-4zM4 6h16v10H4V6z"/></svg>
+          </div>
+          <div>
+            <h4>Online Course Hosting</h4>
+            <p>Send your clients to your own branded portal site where they can complete your online courses for PDH credits.</p>
+            <a class="npm-learn" href="#">Learn More <span class="npm-arrow">&#8594;</span></a>
+          </div>
+        </div>
+        <div class="npm-srow">
+          <div class="npm-srow-icon">
+            <svg viewBox="0 0 24 24" fill="#fff"><path d="M3 17.25V21h3.75L17.8 9.94l-3.75-3.75L3 17.25zM20.7 7.04c.39-.39.39-1.02 0-1.41l-2.34-2.34a.996.996 0 0 0-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg>
+          </div>
+          <div>
+            <h4>Content Development</h4>
+            <p>We'll convert your existing articles, white papers and other content into presentations or online courses.</p>
+            <a class="npm-learn" href="#">Learn More <span class="npm-arrow">&#8594;</span></a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ======= DUO FEATURE CARDS ======= -->
+<section class="npm-section alt">
+  <div class="npm-wrap">
+    <div class="npm-duo">
+      <article class="npm-duo-card npm-reveal">
+        <div>
+          <span class="npm-kicker"></span>
+          <h3>Online Course <em>Hosting</em></h3>
+          <p>Build authority and stay top of mind with customers. NoonPi gives you a private, branded portal where clients can take your courses and earn PDH credits.</p>
+          <a class="npm-solid-btn" href="#">Learn More &#8594;</a>
+        </div>
+        <div class="npm-duo-icon">
+          <svg viewBox="0 0 24 24" fill="#133a5e"><path d="M21 4H3c-1.1 0-2 .9-2 2v11c0 1.1.9 2 2 2h18c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 13H3V6h18v11zM9 8.5l7 3.5-7 3.5v-7z" opacity=".9"/><path d="M12 1.5 5.5 4h13L12 1.5z" fill="#19a7b8"/></svg>
+        </div>
+      </article>
+      <article class="npm-duo-card npm-reveal">
+        <div>
+          <span class="npm-kicker"></span>
+          <h3>Content <em>Development</em></h3>
+          <p>Need presentation materials? NoonPi turns your existing articles, white papers, and educational materials into presentations or online courses.</p>
+          <a class="npm-solid-btn" href="#">Learn More &#8594;</a>
+        </div>
+        <div class="npm-duo-icon">
+          <svg viewBox="0 0 24 24" fill="#133a5e"><path d="M14 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V8l-6-6zm-1 7V3.5L18.5 9H13zM8 12h8v2H8v-2zm0 4h5v2H8v-2z"/><circle cx="17.2" cy="17.2" r="3.6" fill="#19a7b8"/><path d="M16.4 18.9l-1.3-1.3.6-.6.7.7 1.7-1.7.6.6-2.3 2.3z" fill="#fff"/></svg>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ======= WHY EDUCATIONAL WEBINARS WORK ======= -->
+<section class="npm-section">
+  <div class="npm-wrap">
+    <div class="npm-center">
+      <span class="npm-kicker"></span>
+      <h2 class="npm-h2">Why Educational <em>Webinars</em> Work</h2>
+    </div>
+    <div class="npm-why">
+      <figure class="npm-why-visual npm-reveal" aria-label="Webinar presentation illustration">
+        <span class="npm-live">&#9679; LIVE WEBINAR</span>
+        <div class="npm-screen">
+          <div class="npm-screen-bar"></div>
+          <div class="npm-screen-bar short"></div>
+          <div class="npm-screen-grid">
+            <div class="npm-screen-cell"></div><div class="npm-screen-cell"></div><div class="npm-screen-cell"></div><div class="npm-screen-cell"></div>
+            <div class="npm-screen-cell"></div><div class="npm-screen-cell"></div><div class="npm-screen-cell"></div><div class="npm-screen-cell"></div>
+          </div>
+        </div>
+        <figcaption>Stock photo placement per NoonPi image subscription</figcaption>
+      </figure>
+      <div class="npm-reveal">
+        <div class="npm-why-item">
+          <div class="npm-why-icon">
+            <svg viewBox="0 0 24 24" fill="#133a5e"><path d="M12 6c-3.8 0-7.2 2.1-8.8 5.5.4.8.9 1.6 1.5 2.3L2.3 16.2l1.4 1.4 2.5-2.5C7.9 16.4 9.9 17 12 17c3.8 0 7.2-2.1 8.8-5.5C19.2 8.1 15.8 6 12 6zm0 9c-1.9 0-3.5-1.6-3.5-3.5S10.1 8 12 8s3.5 1.6 3.5 3.5S13.9 15 12 15z" opacity=".35"/><path d="m3.7 2.3 18 18-1.4 1.4-18-18 1.4-1.4z"/></svg>
+          </div>
+          <p><strong>Busy engineers just ignore marketing messages,</strong> but not educational webinars.</p>
+        </div>
+        <div class="npm-why-item">
+          <div class="npm-why-icon">
+            <svg viewBox="0 0 24 24" fill="#133a5e"><path d="M14 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V8l-6-6zm-1 7V3.5L18.5 9H13zM8 12h8v2H8v-2zm0 4h8v2H8v-2z"/></svg>
+          </div>
+          <p><strong>To reach engineers, give them what they value:</strong> relevant information from a credible source.</p>
+        </div>
+        <div class="npm-why-item">
+          <div class="npm-why-icon">
+            <svg viewBox="0 0 24 24" fill="#133a5e"><path d="M11 9h2v8h-2V9zm1-7C6.5 2 2 6.5 2 12s4.5 10 10 10 10-4.5 10-10S17.5 2 12 2zm0 18c-4.4 0-8-3.6-8-8s3.6-8 8-8 8 3.6 8 8-3.6 8-8 8z" opacity="0"/><path d="M16.5 3.5 12 6 7.5 3.5 3 6v12.5L7.5 16l4.5 2.5 4.5-2.5 4.5 2.5V6l-4.5-2.5zM12 15.5l-3 1.7V6.8l3-1.6 3 1.6v10.4l-3-1.7z" opacity="0"/><path d="M12 2 2 7l10 5 7-3.5V15h2V7L12 2zM5 10.6V15c0 1.9 3.1 3.5 7 3.5s7-1.6 7-3.5v-1.9l-7 3.5-7-3.6z" fill="#133a5e" opacity="0"/><path d="m8.6 16.6-4.2-4.2L2.9 13.8l5.7 5.7L21.1 7l-1.4-1.4z"/></svg>
+          </div>
+          <p><strong>Build trust by demonstrating your expertise</strong> and showing how you can solve their problems.</p>
+        </div>
+        <a class="npm-solid-btn" href="#">Learn More &#8594;</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======= CTA BAND ======= -->
+<section class="npm-cta-band" id="cta">
+  <div class="npm-wrap">
+    <span class="npm-kicker"></span>
+    <h2>Get More <em>Information</em></h2>
+    <p>Let's discuss how NoonPi can help you connect with the engineers who specify your industrial products. Book a no obligation discussion with a NoonPi PDH Strategy Specialist.</p>
+    <a class="npm-cta-btn" href="#"><span class="npm-chev">&#8250;</span> Book a Strategy Call</a>
+    <div class="npm-cta-note">Or call us at <a href="tel:2814440004" style="color:#56cfdd;font-weight:700;text-decoration:none">281 444-0004</a></div>
+  </div>
+</section>
+
+<!-- ======= FOOTER ======= -->
+<footer class="npm-footer">
+  <div class="npm-wrap">
+    <div class="npm-footer-main">
+      <div class="npm-footer-brand">
+        <div class="npm-footer-logo">
+          <svg width="34" height="34" viewBox="0 0 48 48" aria-hidden="true">
+            <circle cx="24" cy="24" r="21" fill="none" stroke="#56cfdd" stroke-width="3.4"/>
+            <text x="24" y="31" text-anchor="middle" font-family="Georgia,serif" font-size="21" fill="#56cfdd" font-weight="bold">&pi;</text>
+            <line x1="24" y1="24" x2="24" y2="10" stroke="#56cfdd" stroke-width="2.6" stroke-linecap="round"/>
+          </svg>
+          <span class="npm-logo-text">Noon<span style="color:#56cfdd">Pi</span></span>
+        </div>
+        <p>NoonPi helps industrial manufacturers reach the engineers who specify their products through educational webinars and professional development programs.</p>
+        <a class="npm-footer-phone" href="tel:2814440004">&#9742; 281 444-0004</a>
+      </div>
+      <div>
+        <h5>Reach Engineers</h5>
+        <ul>
+          <li><a href="#">Lead Generation Webinars</a></li>
+          <li><a href="#">Why Educational Webinars Work</a></li>
+          <li><a href="#">Who We Work With</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>PDH Management</h5>
+        <ul>
+          <li><a href="#">PDH Compliance/Management</a></li>
+          <li><a href="#">Online Course Hosting</a></li>
+          <li><a href="#">Content Development</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>Company</h5>
+        <ul>
+          <li><a href="#">About NoonPi</a></li>
+          <li><a href="#">Resources</a></li>
+          <li><a href="#">Contact Us</a></li>
+          <li><a href="#">Book a Strategy Call</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="npm-footer-bottom">
+      <span>&copy; 2026 Professional Development Options, LLC dba NoonPi. All rights reserved.</span>
+      <span><a href="#">Privacy Policy</a> &nbsp;&middot;&nbsp; <a href="#">Terms</a></span>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* Mobile menu */
+var burger=document.getElementById('npmBurger');
+var nav=document.getElementById('npmNav');
+burger.addEventListener('click',function(){
+  var open=nav.classList.toggle('open');
+  burger.classList.toggle('open',open);
+  burger.setAttribute('aria-expanded',open?'true':'false');
+  document.body.style.overflow=open?'hidden':'';
+});
+/* Mobile dropdown toggles */
+nav.querySelectorAll(':scope > li').forEach(function(li){
+  var top=li.querySelector(':scope > a');
+  var drop=li.querySelector('.npm-drop');
+  if(drop&&top){
+    top.addEventListener('click',function(e){
+      if(window.innerWidth<=1020){e.preventDefault();li.classList.toggle('open-sub');}
+    });
+  }
+});
+/* Close menu when a leaf link is tapped */
+nav.querySelectorAll('.npm-drop a, .npm-cta-btn').forEach(function(a){
+  a.addEventListener('click',function(){
+    if(window.innerWidth<=1020){
+      nav.classList.remove('open');burger.classList.remove('open');
+      burger.setAttribute('aria-expanded','false');document.body.style.overflow='';
+    }
+  });
+});
+/* Reveal on scroll */
+var io=new IntersectionObserver(function(entries){
+  entries.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}});
+},{threshold:.12});
+document.querySelectorAll('.npm-reveal').forEach(function(el){io.observe(el);});
+</script>
+</body>
+</html>
